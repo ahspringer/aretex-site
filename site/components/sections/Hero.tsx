@@ -3,13 +3,15 @@
 import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
 import { FormInput } from "@/components/ui/FormInput";
-import { submitContact } from "@/lib/contact";
+import { useSubmit } from "@formspree/react";
+import { isSubmissionError } from "@formspree/core";
 import { withBasePath } from "@/lib/assets";
 
 const schema = z.object({
@@ -43,11 +45,6 @@ export default function Hero() {
     reset,
   } = useForm<FormData>({ resolver: zodResolver(schema) });
 
-  function scrollToId(href: string) {
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  }
-
   function focusEmail() {
     emailRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
     setTimeout(() => {
@@ -55,10 +52,20 @@ export default function Hero() {
     }, 400);
   }
 
+  const submitToFormspree = useSubmit<FormData>("zeroshot-contact");
+
   async function onSubmit(data: FormData) {
     setSubmitError("");
     try {
-      await submitContact({ type: "presale", email: data.email });
+      const result = await submitToFormspree(data);
+      if (isSubmissionError(result)) {
+        const messages = [
+          ...result.getFormErrors().map((e) => e.message),
+          ...(result.getFieldErrors("email") ?? []).map((e) => e.message),
+        ];
+        setSubmitError(messages.join(" ") || "Something went wrong. Please try again.");
+        return;
+      }
       setSubmitted(true);
       reset();
     } catch {
@@ -152,13 +159,12 @@ export default function Hero() {
               <Button variant="primary" size="lg" onClick={focusEmail}>
                 Get Early Access
               </Button>
-              <button
-                type="button"
-                onClick={() => scrollToId("#investors")}
-                className="text-sm font-mono text-copper hover:text-copper-light tracking-wide transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper rounded"
+              <Link
+                href="/investors"
+                className="text-sm font-mono text-copper hover:text-copper-light tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper rounded"
               >
                 Investor inquiry →
-              </button>
+              </Link>
             </motion.div>
 
             <motion.p
@@ -178,14 +184,14 @@ export default function Hero() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
           >
-            <div className="relative aspect-[4/3] w-full">
+            <div className="relative aspect-[16/9] w-full">
               <div className="absolute inset-0 rounded-2xl overflow-hidden border border-white/[0.06]">
                 <Image
-                  src={withBasePath("/images/hero-render.png")}
+                  src={withBasePath("/images/3D_rendering_mounted.png")}
                   alt="ZeroShot VR scope attachment mounted on a rifle in a dark studio environment"
                   fill
                   priority
-                  className="object-cover"
+                  className="object-cover object-center"
                   sizes="(max-width: 1024px) 100vw, 60vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-tr from-near-black/60 via-transparent to-teal-900/15 pointer-events-none" />

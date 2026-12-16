@@ -2,7 +2,6 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 const pillars = [
   {
@@ -17,36 +16,6 @@ const pillars = [
     title: "Why",
     text: "Range access is limited. Elite snipers need a better way to train between range days.",
   },
-];
-
-const workflow = [
-  {
-    number: "01",
-    title: "Mount",
-    detail: "Attach to your existing setup.",
-  },
-  {
-    number: "02",
-    title: "Calibrate",
-    detail: "Align to your rifle and optic profile.",
-  },
-  {
-    number: "03",
-    title: "Train",
-    detail: "Run high-frequency reps with structured feedback.",
-  },
-  {
-    number: "04",
-    title: "Improve",
-    detail: "Review trends and close skill gaps between range days.",
-  },
-];
-
-const capabilities = [
-  "Modeling & simulation",
-  "Optics + HMI",
-  "Rapid prototyping",
-  "Sensor fusion",
 ];
 
 export default function HomeHero() {
@@ -105,10 +74,10 @@ export default function HomeHero() {
           >
             <p className="text-xs font-mono uppercase tracking-widest text-teal-500">Get Involved</p>
             <h2 className="mt-3 text-3xl md:text-4xl font-extrabold text-white tracking-tight">
-              Interested in collaborating?
+              Shape ZeroShot with us.
             </h2>
             <p className="mt-3 text-sm text-gray-300 leading-relaxed">
-              At Aretex Labs, we're always looking to connect with passionate individuals and teams who need help building something new. Whether you're a shooter with an idea for a product, a company in need of rapid prototyping, or just someone who wants to be part of the journey, we'd love to hear from you. Our engineers are experts in modeling & simulation, optics, HMI, rapid prototyping, and sensor fusion. If you have a project in mind or just want to chat about all things shooting and technology, don't hesitate to reach out. Contact us directly to discuss how we can work together.
+              We&apos;re building ZeroShot alongside the shooters who will use it. Whether you&apos;re a competitor, a hunter, an instructor, or just obsessed with long-range precision, we want to hear how you train, what holds you back, and what you&apos;d want from an at-home system. Reach out and help us get it right.
             </p>
             <div className="mt-6 flex flex-wrap gap-4">
               <Link

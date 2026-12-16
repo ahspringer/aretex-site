@@ -7,37 +7,37 @@ import { fadeUp, staggerContainer, viewportOptions } from "@/lib/motion";
 
 const domains = [
   {
-    icon: Cpu,
-    title: "Embedded Systems & Sensor Integration",
-    description:
-      "We design and build hardware-software systems from the ground up — precision measurements, real-time firmware, and hardware/software co-design that closes the loop between the physical and computational.",
-  },
-  {
     icon: Crosshair,
     title: "Ballistics & Physics Simulation",
     description:
-      "High-fidelity modeling, environmental effects, and predictive solutions. We model the real world and validate against it.",
-  },
-  {
-    icon: Wrench,
-    title: "Hardware Prototyping & Manufacturing",
-    description:
-      "Mechanical design and rapid iteration from proof-of-concept through pilot production. We build things that survive contact with the real world, and we engineer for manufacturability from the start.",
+      "A high-fidelity ballistic solver with G7 drag modeling and full environmental effects. Every shot is computed from your actual load and conditions, not approximated.",
   },
   {
     icon: Eye,
-    title: "Optical Systems & Human-Machine Interface",
+    title: "Optics & Sight Picture",
     description:
-      "Display optics integration, sight picture fidelity, and human-centered interaction design. The interface between a precision tool and the human using it is never an afterthought.",
+      "ZeroShot works through your own optic. We engineer the display and optical path so the sight picture you train with is the sight picture you shoot with.",
+  },
+  {
+    icon: Cpu,
+    title: "Embedded Sensing & Firmware",
+    description:
+      "Precision sensors and real-time firmware track aim, stability, and trigger timing, closing the loop between what the shooter does and what the system sees.",
+  },
+  {
+    icon: Wrench,
+    title: "Hardware Built to Be Used",
+    description:
+      "A rugged attachment designed to mount without modifications, survive real handling, and be manufactured at scale from day one.",
   },
 ];
 
-export default function EngineeringDomains() {
+export default function ZeroShotEngineering() {
   const prefersReducedMotion = useReducedMotion();
   const animate = !prefersReducedMotion;
 
   return (
-    <SectionWrapper id="engineering">
+    <SectionWrapper id="technology">
       <motion.div
         initial={animate ? "hidden" : "visible"}
         whileInView="visible"
@@ -50,37 +50,18 @@ export default function EngineeringDomains() {
           className="max-w-2xl"
         >
           <p className="text-xs font-mono text-teal-500 uppercase tracking-[0.3em] mb-4">
-            Engineering
+            The Technology
           </p>
-          <h1
-            id="engineering-heading"
-            className="text-5xl md:text-6xl font-extrabold text-white leading-[0.95] tracking-tight"
-          >
-            Precision across the stack.
-          </h1>
-          <p className="mt-6 text-base md:text-lg text-gray-400 leading-relaxed">
-            We turn hard technical problems into shipped products. From research and
-            system design to prototype and production, we help ambitious teams move
-            faster, build smarter, and deliver with confidence.
-          </p>
-        </motion.div>
-
-        <motion.div
-          variants={animate ? fadeUp : {}}
-          className="max-w-2xl"
-        >
-          <p className="text-xs font-mono text-teal-500 uppercase tracking-widest mb-4">
-            Domains
-          </p>
-          {/* <h2
-            id="engineering-domains-heading"
+          <h2
+            id="technology-heading"
             className="text-4xl md:text-5xl font-extrabold text-white leading-tight tracking-tight"
           >
-            What we build.
-          </h2> */}
-          <p className="mt-6 text-base text-gray-400 leading-relaxed">
-            Aretex Labs operates across a focused set of hardware and software
-            engineering disciplines.
+            The engineering behind ZeroShot.
+          </h2>
+          <p className="mt-6 text-base md:text-lg text-gray-400 leading-relaxed">
+            Realistic training takes precision at every layer. Our team designs
+            the physics, optics, electronics, and hardware in-house, so every
+            part of ZeroShot is built to work together.
           </p>
         </motion.div>
 

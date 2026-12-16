@@ -3,22 +3,23 @@
     "contact": {
       "name": "Contact Form",
       "fields": {
-        "name": { "type": "text", "required": true, "minlength": 2 },
-        "email": { "type": "email", "required": true },
-        "affiliation": { "type": "text" , "required": false },
-        "message": { "type": "text" , "required": false}
-      },
-      "actions": [
-        {
+        "name": {
+          "type": "text",
+          "required": true,
+          "minlength": 2
+        },
+        "email": {
           "type": "email",
-          "to": "sales@aretexlabs.com"
+          "required": true
+        },
+        "affiliation": {
+          "type": "text",
+          "required": false
+        },
+        "message": {
+          "type": "text",
+          "required": false
         }
-      ]
-    },
-    "engineering-contact": {
-      "name": "Engineering Contact Form",
-      "fields": {
-        "email": { "type": "email", "required": true }
       },
       "actions": [
         {
@@ -30,11 +31,27 @@
     "investor-contact": {
       "name": "Investor Contact Form",
       "fields": {
-        "name": { "type": "text", "required": true, "minlength": 2 },
-        "email": { "type": "email", "required": true },
-        "affiliation" : { "type": "text", "required": false },
-        "investor-type": { "type": "text", "required": false },
-        "message": { "type": "text", "required": false }
+        "name": {
+          "type": "text",
+          "required": true,
+          "minlength": 2
+        },
+        "email": {
+          "type": "email",
+          "required": true
+        },
+        "affiliation": {
+          "type": "text",
+          "required": false
+        },
+        "investor-type": {
+          "type": "text",
+          "required": false
+        },
+        "message": {
+          "type": "text",
+          "required": false
+        }
       },
       "actions": [
         {
@@ -46,7 +63,10 @@
     "zeroshot-contact": {
       "name": "ZeroShot Contact Form",
       "fields": {
-        "email": { "type": "email", "required": true }
+        "email": {
+          "type": "email",
+          "required": true
+        }
       },
       "actions": [
         {
